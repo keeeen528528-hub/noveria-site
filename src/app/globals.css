@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-british-green: #0e2f2a;
+  --color-british-green-dark: #08201c;
+  --color-brass: #a8894c;
+  --color-brass-soft: #c9b07a;
+  --color-porcelain: #f5f2ea;
+  --color-porcelain-dark: #ece8db;
+  --color-graphite: #252b2a;
+  --color-graphite-soft: #5a5f5d;
+
+  --font-serif: var(--font-playfair), "Playfair Display", "Noto Serif JP",
+    "Times New Roman", serif;
+  --font-sans: var(--font-noto-sans-jp), "Inter", "Helvetica Neue", Arial,
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+
+  --tracking-display: 0.02em;
+  --tracking-eyebrow: 0.32em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-porcelain);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    font-feature-settings: "palt";
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  p {
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+  }
+
+  ::selection {
+    background-color: var(--color-british-green);
+    color: var(--color-porcelain);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-serif);
+  letter-spacing: var(--tracking-display);
+  font-weight: 500;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+@utility hairline {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background-color: var(--color-brass);
+  vertical-align: middle;
+}
